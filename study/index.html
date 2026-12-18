@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f5fc">
+<meta name="description" content="按老师划的题复习。看教材原图、拆解画法，再遮住答案自测。">
+<title>2026–2027 期末复习题库</title>
+<link rel="stylesheet" href="study.css">
+<script src="study.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a href="." class="brand"><span class="brand-icon" aria-hidden="true">▤</span> 期末复习题库</a>
+  <span class="term">2026–2027 学年</span>
+</div></header>
+<div class="layout">
+  <aside class="sidebar" aria-label="课程目录">
+    <p class="side-title">课程目录</p>
+    <nav class="courses" aria-label="课程">
+      <a class="course selected" data-course="mcu" href="#mcu" aria-current="page"><span>单片机原理及应用</span><small>7 题</small></a>
+      <a class="course" data-course="radio" href="#radio"><span>高频电子线路</span><small>待补充</small></a>
+      <a class="course" data-course="control" href="#control"><span>自动控制原理</span><small>待补充</small></a>
+      <a class="course" data-course="fields" href="#fields"><span>电磁场与电磁波</span><small>待补充</small></a>
+    </nav>
+    <div class="question-list" id="questions">
+      <p class="side-title">单片机题目</p>
+      <a href="#mcu" class="question-link"><span>01</span> AT89S52 最小应用系统</a>
+      <a class="question-link" href="#match"><span>02</span> C51 存储区连线</a>
+      <a class="question-link" href="#clear"><span>03</span> 例 3-4 · RAM 清零</a>
+      <a class="question-link" href="#headers"><span>04</span> 库函数与头文件</a>
+      <a class="question-link" href="#led"><span>05</span> 例 5-1 · 八位流水灯</a>
+      <a class="question-link" href="#matrix"><span>06</span> 例 5-8 · 点阵编码</a><a class="question-link" href="#lcd"><span>07</span> 例 5-9 · 液晶接线</a>
+    </div>
+  </aside>
+  <main>
+    <nav id="topics" class="mode" aria-label="单片机题目">
+        <a href="#mcu">最小系统默画</a><a href="#match">存储区连线</a><a href="#clear">RAM 清零</a><a href="#headers">库函数连线</a><a href="#led">流水灯</a><a href="#matrix">点阵编码</a><a href="#lcd">液晶接线</a>
+      </nav>
+<article class="lab" id="matrix" hidden>
+<h2>例 5-8 · 16 × 16 点阵</h2>
+<section class="card"><b>01　“子”字列码选择</b>
+<p>选中一行后，0 亮、1 灭。左半屏由 P0 控制，右半屏由 P2 控制。每组最左边是最低位。</p>
+<div id="rows58"></div><p id="ask58"></p><div id="choices58"></div><p role="status" id="why58"></p>
+<button id="more58">换一题</button></section>
+<section class="card"><b>02　主函数填空</b>
+<p>循环显示“电子技术”，每字整屏扫描 40 遍。按课本顺序填数字或表达式。</p>
+<pre id="prog58"></pre>
+<button id="mark58">批改</button> <button id="retry58">重练</button>
+<p role="status" id="msg58"></p>
+<details><summary>看答案和推导</summary>
+<p>j 选字，n 数整屏，i 选行。P1 低四位经 74HC154 和反相驱动器选行。每行两个字节，每字 16 × 2 = 32 字节。“子”的第二行从 1 × 32 + 1 × 2 = 34 开始，读下标 34、35。显示后两口全写 1 消隐，防止重影。</p><pre id="key58"></pre></details></section></article>
+<article class="lab" id="lcd" hidden><h2>例 5-9 · LCD1602 接线</h2>
+<section class="card"><div class="glass">Welcome To<br>Harbin Institute</div>
+<p>图 5-19 · 按课本的 8 位并行方式连接 AT89C52 与 LM016L。点左侧引脚，再点右侧接点。选错可重新配对。</p>
+<div id="sets59"></div>
+<div id="board59"><div id="left59"></div><svg aria-hidden="true"></svg><div id="right59"></div></div>
+<p id="note59" role="status"></p>
+<button id="grade59">检查接线</button> <button id="new59">打乱重练</button>
+<div id="wrong59"></div></section>
+<section class="card"><b>简答题 · 1602 的含义与特点</b>
+<p>16 个字符一行，共 2 行，最多同时显示 32 个字符。普通字符型模块可显示字母、数字和符号，内置字库通常不支持直接显示汉字。Proteus 中对应 LM016L。</p>
+<details><summary>展开图 5-19 接线答案</summary><p>1 脚 VSS 接地，2 脚 VDD 接 +5 V，3 脚 VEE 接 1 kΩ 电位器滑动端调对比度，电位器两端接 +5 V 和地。</p>
+<p>4、5、6 脚依次为 RS、R/W、E，接 P3.0、P3.1、P3.2。7～14 脚 D0～D7 与 P2.0～P2.7 同号相接。图中 EA 另接 +5 V。</p></details>
+<details><summary>程序只抓住这几行</summary><pre>#define out P2
+sbit RS = P3^0;
+sbit RW = P3^1;
+sbit E  = P3^2;</pre>
+<p>RS 选内容，0 指令或状态，1 数据。R/W 选方向，0 写，1 读。E 提供使能脉冲。写命令用 00，写字符用 10，查忙用 01 并看 D7。</p>
+<p>第一行定位命令 80H～8FH，第二行 C0H～CFH。C2H 表示第二行第 3 格。01H 清屏。</p></details></section></article>
+<script defer src="lab.js"></script>
+<article id="led" hidden>
+<div class="section-header"><h2>例 5-1 · 八位流水灯</h2><span class="term">教材 111–112 页</span></div>
+<p>让 LED0 到 LED7 从上到下轮流亮，每次只亮一盏，亮完再从头开始。</p>
+<div class="lights">
+<section class="card">
+<h2>点一盏灯，看 P1 怎么变</h2>
+<div id="pins"></div>
+<div id="bits"></div>
+<p id="readout"></p>
+<div class="mode"><button id="play" class="active">播放</button><button id="step">下一步</button><button id="back0">复位</button></div>
+<small>演示每步 0.8 秒，仅用于观察。二进制从左到右是 P1.7 至 P1.0。</small>
+</section>
+<section class="card">
+<h2>参考程序 · C51</h2>
+<pre>#include &lt;reg52.h&gt;
+#include &lt;intrins.h&gt;
+#define uchar unsigned char
+#define uint unsigned int
+
+void delay(uint i)
+{
+    uchar t;
+    while (i--)
+    {
+        for (t=0; t&lt;120; t++);
+    }
+}
+
+void main()
+{
+    P1 = 0xfe;
+    while (1)
+    {
+        delay(500);
+        P1 = _crol_(P1, 1);
+    }
+}</pre>
+<details><summary>默写自测 · 改成从下往上怎么写？</summary>从 LED7 开始，初值写 P1 = 0x7F，再用 P1 = _cror_(P1, 1) 循环右移。</details>
+</section></div>
+<section class="card">
+<h2>先读主程序，再看延时</h2>
+<p><b>① 为什么 0 亮？</b> 图 5-2 中，电流从 VCC 经过限流电阻、LED 流入低电平引脚。输出 1 时两端电压差不足，灯灭。要只亮一盏，八位中就只能有一个 0。</p>
+<p><b>② void main() 与 P1 = 0xfe</b>　主程序从这里开始，不返回结果。FE 写成 1111 1110，最右边的 0 对应 P1.0。初值放在循环外，只写一次。</p>
+<p><b>③ while (1)</b>　条件永远成立，反复执行花括号内的两句。此处加分号就会卡在空循环，第一盏一直亮。</p>
+<p><b>④ delay(500)</b>　先让当前灯保持一会儿。500 传给 i，实际时间取决于晶振、指令和编译优化。</p>
+<p><b>⑤ P1 = _crol_(P1, 1)</b>　把八位循环左移一位，再写回端口。最高位绕回最低位。普通左移会在右边补 0，FE 就会变成 FC，同时亮两盏。</p>
+<p><b>⑥ void delay(uint i)</b>　i 是外层次数。C51 中 uint 是 16 位无符号整数，装得下 500。uchar t 是内层计数器，只数到 120，8 位就够。</p>
+<p><b>⑦ while (i--)</b>　先用原值判断，再减 1。原值从 500 到 1 时都执行，原值为 0 时退出。每轮 for 都从 t = 0 重新开始，执行 120 次空循环，末尾分号要保留。</p>
+<p><b>⑧ 开头四行</b>　reg52.h 提供 P1 的定义，intrins.h 声明循环移位函数。两行 #define 给 unsigned char、unsigned int 起简写，方便后面声明变量。</p>
+</section></article>
+<script defer src="led.js"></script>
+      <article id="clear" hidden>
+        <div class="section-header"><h2>例 3-4 · 连续 RAM 单元清零</h2><span class="term">教材第 53–54 页</span></div>
+        <div class="mode"><button id="external" type="button">原题 · 片外</button><button id="internal" type="button">变式 · 片内</button></div>
+        <p id="task"></p>
+        <div class="lesson">
+          <section class="card">
+            <h2>逐行读程序</h2>
+            <p class="term">点任意一行，查看它的作用。</p>
+            <div id="program"></div>
+            <p id="explain" aria-live="polite"></p>
+          </section>
+          <section class="card">
+            <div class="section-header"><h2>跟着循环看内存</h2><strong id="written"></strong></div>
+            <p class="term">上面是十六进制地址，下面是内容。问号表示原值未知。</p>
+            <div id="cells"></div>
+            <div id="trace" aria-live="polite"></div>
+            <div class="actions"><button id="rewind" class="text-button">重置</button><button id="finish" class="text-button">跳到最后</button><button id="advance" class="primary">执行一次</button></div>
+          </section>
+        </div>
+        <section class="card concept">
+          <h2>考场上怎么从题干写出代码？</h2>
+          <p>① 找存储区。片外用 xdata，本题片内 40H 用 data。② 找起始地址，写在 _at_ 后面。③ 看字节数，用 unsigned char 数组，长度和循环上限都填这个数。④ 看要写入什么，清零就赋值 0。</p>
+          <details><summary>为什么 20 个字节只到 2013H？</summary>第一个字节就是 2000H，所以最后一个只需向后挪 19 个地址。十进制 19 等于十六进制 13H，2000H + 13H = 2013H。若写 i &lt;= 20，会多写 2014H。</details>
+          <details><summary>自测：片外 3000H 起，连续 16 字节清零，改哪几处？</summary>保留 xdata。数组改成 buffer[16]，起点改成 _at_ 0x3000，条件改成 i &lt; 16。最后一个地址为 300FH。</details>
+        </section>
+      </article>
+      <script defer src="clear.js"></script>
+      <div id="headers"></div>
+      <article id="match" class="card" hidden>
+        <div class="section-header"><h2>C51 存储区连线</h2><span class="term">表 3-2 · 第 02 题</span></div>
+        <p>左右各点一项连线。选中一对已连的两端可取消，选其他项可改连。</p>
+        <div id="board">
+          <canvas aria-hidden="true"></canvas>
+          <div id="types"></div><div id="spaces"></div>
+        </div>
+        <div class="actions">
+          <strong id="score" aria-live="polite"></strong>
+          <button class="text-button" id="shuffle">换一轮</button>
+          <button class="primary" id="grade">交卷</button>
+        </div>
+        <div id="mistakes"></div>
+        <details id="notes" hidden>
+          <summary>复习讲解 · 六个头文件怎么分？</summary>
+          <p>库函数是已经写好的功能。头文件给编译器提供函数声明、宏或寄存器定义。例如 #include &lt;stdio.h&gt; 让编译器知道 printf 怎样调用，执行 printf 才会输出。</p>
+          <div id="glossary"></div>
+          <h3>联系例 3-4</h3>
+          <pre>#include &lt;absacc.h&gt;
+void main(void)
+{
+    unsigned char i;
+    for (i = 0; i &lt; 20; i++)
+        XBYTE[0x2000 + i] = 0;
+}</pre>
+          <p>XBYTE 按地址访问片外 RAM 的一个字节。i 从 0 到 19，对应 2000H～2013H。例 3-4 用 _at_ 固定数组起点，这里直接给出地址，两种写法清零的范围相同。</p>
+          <p>速记：reg 管寄存器，abs 管地址，io 管输入输出，lib 管分配，string 管字符串和缓冲区。</p>
+        </details>
+      </article>
+      <script defer src="match.js"></script>
+      <article id="mcu">
+      <div class="intro">
+        <div class="meta"><span class="pill">画图题</span><span>第 01 题 · 教材第 38 页 · 图 2-19</span></div>
+        <h1>AT89S52 单片机<br class="hero-break">的最小应用系统</h1>
+        <p>老师要求默画教材原图。练熟晶振、复位和 EA 的接线，再检查右侧的四组 I/O 口。</p>
+      </div>
+      <div class="mode" aria-label="复习模式">
+        <button type="button" class="active" id="study" aria-pressed="true">看图复习</button>
+        <button type="button" id="recall" aria-pressed="false">默画自测</button>
+      </div>
+      <div class="study-layout">
+        <div class="content-column">
+          <section id="practice" class="card practice" hidden>
+            <h2>闭卷默画</h2>
+            <p>在纸上画出图 2-19。画完后展开答案，逐项核对。</p>
+            <details id="hint"><summary>卡住了？看提示</summary><p>先画芯片方框。想想左侧时钟、复位和 EA 怎么接，再补右侧四组 I/O。</p></details>
+            <button type="button" id="reveal" class="primary" aria-controls="answer" aria-expanded="false">展开答案</button>
+          </section>
+          <div id="answer">
+            <section class="card figure-card">
+              <div class="section-header"><h2>教材原图</h2><a href="figure-2-19-original.jpg" target="_blank" rel="noopener">查看完整照片</a></div>
+              <figure>
+                <a class="figure-link" href="figure-2-19-original.jpg" target="_blank" rel="noopener"><img src="figure-2-19.jpg" alt="教材图 2-19，AT89S52 最小应用系统的时钟、复位、EA 以及四组 I/O 接线"></a>
+                <figcaption>第 2.8 节 · 图 2-19</figcaption>
+              </figure>
+            </section>
+            <section class="card">
+              <h2>画图顺序</h2>
+              <ol class="steps">
+                <li><strong>芯片和 I/O</strong><span>画 AT89S52 方框，右侧依次标 P0、P1、P2、P3。每组画双向箭头并标 8 位。</span></li>
+                <li><strong>时钟电路</strong><span>在 XTAL1（19 脚）和 XTAL2（18 脚）之间跨接 11.0592 MHz 晶振。两端分别通过 C₁、C₂ 接地，各 30 pF。</span></li>
+                <li><strong>复位电路</strong><span>在 +5 V 和 RST 间接 C<sub>R</sub>，正极朝 +5 V。按键 S<sub>R</sub> 与 R<sub>S</sub> 串联，再并联到 C<sub>R</sub> 两端。RST 经 R<sub>K</sub> 接地。</span></li>
+                <li><strong>EA 接线</strong><span>按教材把带上横线的 EA 接到 +5 V。教材原图省略了电源脚，实际供电时 VCC（40 脚）接 +5 V，GND（20 脚）接地。</span></li>
+              </ol>
+            </section>
+            <section class="card">
+              <h2>这题连着哪些考点</h2>
+              <div class="concept"><h3>为什么上电和按键都能复位？</h3><p>RST（9 脚）高电平有效。上电瞬间，C<sub>R</sub> 尚未充电，RST 短暂为高，随后由 R<sub>K</sub> 拉低。按下 S<sub>R</sub> 时，R<sub>S</sub> 与 R<sub>K</sub> 分压，使 RST 达到高电平。</p></div>
+              <div class="concept"><h3>高电平要保持多久？</h3><p>振荡器工作时，RST 至少保持两个机器周期。AT89S52 一个机器周期等于 12 个振荡周期。在 11.0592 MHz 下，两个机器周期约为 2.17 μs。</p></div>
+              <div class="concept"><h3>EA 为什么接 +5 V？</h3><p>EA 为高时，程序地址 0000H–1FFFH 使用片内 8 KB Flash。</p></div>
+              <p class="source"><a href="https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/DataSheets/doc1919.pdf" target="_blank" rel="noopener">查阅 AT89S52 数据手册</a></p>
+            </section>
+          </div>
+        </div>
+        <div class="review-column">
+          <section class="card memory" id="memory">
+            <h2>背诵速记</h2>
+            <p>晶振跨两脚，两端电容接地。上电容、下电阻，按键串电阻与电容并联。RST 高有效，EA 接高电平。</p>
+          </section>
+          <section class="card checklist">
+            <div class="section-header"><h2>默画自检</h2><output id="count" aria-live="polite">0 / 5</output></div>
+            <progress id="progress" value="0" max="5" aria-label="默画自检进度"></progress>
+            <div id="checks">
+              <label><input type="checkbox" value="xtal"> <span>晶振频率与电容接地</span></label>
+              <label><input type="checkbox" value="pins"> <span>XTAL1、XTAL2 脚号</span></label>
+              <label><input type="checkbox" value="reset"> <span>复位元件、极性与接线</span></label>
+              <label><input type="checkbox" value="rst-ea"> <span>RST 与 EA 的接线</span></label>
+              <label><input type="checkbox" value="io"> <span>P0～P3 的方向与位数</span></label>
+            </div>
+            <button type="button" class="text-button" id="reset" disabled>清空勾选</button>
+          </section>
+        </div>
+      </div>
+    </article>
+    <section id="empty" class="intro empty" hidden><span class="pill">课程题库</span><h1 id="empty-title"></h1><p>这门课的题目待补充。</p><p id="exam-date" hidden>考试时间 <time datetime="2027-01-06T14:00:00+08:00">2027 年 1 月 6 日 14:00</time>–16:00</p></section>
+  </main>
+</div>
+</body>
+</html>
